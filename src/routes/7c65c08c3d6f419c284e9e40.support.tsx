@@ -10,13 +10,7 @@ type Ticket = {
   priority: "high" | "med" | "low"; status: "open" | "waiting" | "closed"; updated: string;
 };
 
-const seed: Ticket[] = [
-  { id: "TKT-1429", subject: "Steam key invalid", customer: "Maya Chen", priority: "high" as const, status: "open" as const, updated: "8m" },
-  { id: "TKT-1428", subject: "Refund for duplicate order", customer: "Jordan Reyes", priority: "med" as const, status: "open" as const, updated: "22m" },
-  { id: "TKT-1427", subject: "Can't redeem Xbox code", customer: "Sara Lindqvist", priority: "med" as const, status: "waiting" as const, updated: "1h" },
-  { id: "TKT-1426", subject: "Invoice request", customer: "Anika Patel", priority: "low" as const, status: "open" as const, updated: "3h" },
-  { id: "TKT-1425", subject: "Login issue on iOS", customer: "Léo Dubois", priority: "low" as const, status: "closed" as const, updated: "1d" },
-];
+const seed: Ticket[] = [];
 
 function Support() {
   const [tickets, setTickets] = useState<Ticket[]>(seed);
@@ -103,7 +97,7 @@ function Support() {
             {list.length === 0 && (
               <tr>
                 <td colSpan={7} className="px-5 py-12 text-center text-[12.5px] text-[#71717A]">
-                  No tickets in this view.
+                  No support tickets yet. Customers currently reach you via support@trxshop.in and Discord.
                 </td>
               </tr>
             )}
