@@ -21,16 +21,16 @@ function ContactPage() {
       <p>You may contact us using the information below:</p>
 
       <h2>Merchant Legal Entity Name</h2>
-      <p>MAMTA WASNIK</p>
+      <p>Tyrekxx</p>
 
       <h2>Registered Address</h2>
-      <p>Sai nagar, Durg, Chattisgarh, PIN: 491001</p>
+      <p>Sai nagar, Bhilai, Chattisgarh, PIN: 491001</p>
 
       <h2>Operational Address</h2>
-      <p>Sai nagar, Durg, Chattisgarh, PIN: 491001</p>
+      <p>Sai nagar, Bhilai, Chattisgarh, PIN: 491001</p>
 
-      <h2>Telephone</h2>
-      <p><a href="tel:+917000286871">7000286871</a></p>
+      <h2>Whatsapp Number</h2>
+      <p><a href="tel:+918757396331">8757396331</a></p>
 
       <h2>Email</h2>
       <p><a href="mailto:support@trxshop.in">support@trxshop.in</a></p>
