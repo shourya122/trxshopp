@@ -51,7 +51,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com",
           "font-src 'self' data: https://fonts.gstatic.com https://cdn.gpteng.co https://cdn.fontshare.com",
           "img-src 'self' data: blob: https:",
-          "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://assets.unicorn.studio https://cdn.jsdelivr.net https://www.google-analytics.com https://api.cashfree.com https://payments.cashfree.com https://sandbox.cashfree.com https://payments-test.cashfree.com",
+          "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.lovable.cloud wss://*.lovable.cloud https://assets.unicorn.studio https://cdn.jsdelivr.net https://www.google-analytics.com https://api.cashfree.com https://payments.cashfree.com https://sandbox.cashfree.com https://payments-test.cashfree.com",
           "frame-src 'self' https://sdk.cashfree.com https://api.cashfree.com https://payments.cashfree.com https://sandbox.cashfree.com https://payments-test.cashfree.com",
           "base-uri 'self'",
           "form-action 'self' https://api.cashfree.com https://payments.cashfree.com https://sandbox.cashfree.com https://payments-test.cashfree.com",

@@ -171,6 +171,13 @@ function HomePage() {
     }
   }, [productsPending, windowLoaded, imagesReady]);
 
+  useEffect(() => {
+    // Never let a slow product request or third-party asset trap visitors on
+    // the opening screen. Product cards already have their own skeletons.
+    const fallback = window.setTimeout(() => setPageReady(true), 3500);
+    return () => window.clearTimeout(fallback);
+  }, []);
+
 
   // rotating hero tagline (TextEffect with exit)
   const [taglineIdx, setTaglineIdx] = useState(0);
