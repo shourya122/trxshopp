@@ -23,12 +23,6 @@ function ContactPage() {
       <h2>Merchant Legal Entity Name</h2>
       <p>Tyrekxx</p>
 
-      <h2>Registered Address</h2>
-      <p>Sai nagar, Bhilai, Chattisgarh, PIN: 491001</p>
-
-      <h2>Operational Address</h2>
-      <p>Sai nagar, Bhilai, Chattisgarh, PIN: 491001</p>
-
       <h2>Whatsapp Number</h2>
       <p><a href="https://wa.me/918757396331">8757396331</a></p>
 
