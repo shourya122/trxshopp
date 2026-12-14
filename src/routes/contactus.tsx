@@ -30,7 +30,7 @@ function ContactPage() {
       <p>Sai nagar, Bhilai, Chattisgarh, PIN: 491001</p>
 
       <h2>Whatsapp Number</h2>
-      <p><a href="tel:+918757396331">8757396331</a></p>
+      <p><a href="https://wa.me/918757396331">8757396331</a></p>
 
       <h2>Email</h2>
       <p><a href="mailto:support@trxshop.in">support@trxshop.in</a></p>
