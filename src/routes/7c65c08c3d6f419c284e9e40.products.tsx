@@ -11,10 +11,19 @@ import { Card, PageHeader, Badge } from "@/components/admin/ui";
 import { adminListProducts, adminUpdateProduct, adminDeleteProduct, adminCreateProduct } from "@/lib/admin.functions";
 import { ProductEditDialog, type EditableProduct } from "@/components/admin/ProductEditDialog";
 import { productInventory } from "@/lib/product-availability";
+import { z } from "zod";
 
 export const Route = createFileRoute("/7c65c08c3d6f419c284e9e40/products")({ component: Products });
 
 const inr = (cents: number) => `₹${(cents / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+
+const editableEditions = z.array(z.object({
+  name: z.string(),
+  price_cents: z.number(),
+  out_of_stock: z.boolean().optional(),
+  stock: z.number().nullable().optional(),
+})).nullable().catch(null);
+const purchaseMode = z.enum(["buy", "enquire"]).catch("buy");
 
 function Products() {
   const listFn = useServerFn(adminListProducts);
@@ -24,7 +33,11 @@ function Products() {
   const qc = useQueryClient();
   const { data: rows = [], isLoading } = useQuery({
     queryKey: ["admin-products"],
-    queryFn: () => listFn(),
+    queryFn: async () => (await listFn()).map((product) => ({
+      ...product,
+      editions: editableEditions.parse(product.editions),
+      purchase_mode: purchaseMode.parse(product.purchase_mode),
+    })),
     refetchOnWindowFocus: false,
   });
 
@@ -45,7 +58,7 @@ function Products() {
     const q = query.trim().toLowerCase();
     return rows.filter((p) => {
       const activeStatus = p.active ? "active" : "draft";
-      const stockStatus = productInventory(p as EditableProduct).soldOut ? "out" : activeStatus;
+      const stockStatus = productInventory(p).soldOut ? "out" : activeStatus;
       return (cat === "all" || p.category === cat) &&
         (status === "all" || status === stockStatus) &&
         (!q || (p.title as string).toLowerCase().includes(q) || (p.slug as string).toLowerCase().includes(q));
@@ -120,7 +133,7 @@ function Products() {
     toastPromise(
       (async () => {
         for (const p of targets) {
-          const editions = Array.isArray(p.editions) ? (p.editions as { name: string; price_cents: number; out_of_stock?: boolean; stock?: number | null }[]) : [];
+          const editions = p.editions ?? [];
           const patch: Record<string, unknown> = editions.length
             ? {
                 editions: editions.map((e) => ({
@@ -216,7 +229,7 @@ function Products() {
                 <tr><td colSpan={7} className="px-5 py-12 text-center text-[12.5px] text-[#71717A]">No products match.</td></tr>
               )}
               {filtered.map((p, i) => {
-                const { stock, soldOut } = productInventory(p as EditableProduct);
+                const { stock, soldOut } = productInventory(p);
                 const isActive = p.active as boolean;
                 return (
                   <motion.tr
@@ -229,7 +242,7 @@ function Products() {
                     <td className="px-5 py-3">
                       <input type="checkbox" checked={selected.has(p.id as string)} onChange={() => toggle(p.id as string)} className="h-3.5 w-3.5 cursor-pointer rounded border-white/20 bg-transparent accent-[#2563EB]" />
                     </td>
-                    <td className="cursor-pointer px-3 py-3" onClick={() => setEditing(p as EditableProduct)}>
+                    <td className="cursor-pointer px-3 py-3" onClick={() => setEditing(p)}>
                       <div className="flex items-center gap-3">
                         {p.cover_image ? (
                           <img src={p.cover_image as string} alt="" className="h-9 w-9 shrink-0 rounded-md border border-white/[0.06] object-cover" />
@@ -284,7 +297,7 @@ function Products() {
                     </td>
                     <td className="px-3 py-3 text-right">
                       <button
-                        onClick={() => setEditing(p as EditableProduct)}
+                        onClick={() => setEditing(p)}
                         className="grid h-7 w-7 place-items-center rounded-md text-[#A1A1AA] transition hover:bg-white/[0.04] hover:text-white"
                         title="Edit product"
                       >
